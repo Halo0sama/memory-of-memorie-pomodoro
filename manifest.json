@@ -1,0 +1,57 @@
+{
+  "id": "memory-of-memorie-pomodoro",
+  "name": "Memory of Memorie 番茄钟",
+  "description": "将 Memory of Memorie 游戏与 Hana Agent 的工作节奏同步——当 Hana 开始工作时自动启动游戏番茄钟让人物开始工作，完成时自动停止。同时兼容 Codex、Claude Code、OpenCode 的 hooks 集成。",
+  "version": "1.0.0",
+  "trust": "full-access",
+  "capabilities": [
+    "lifecycle",
+    "session",
+    "network.fetch"
+  ],
+  "network": {
+    "allowedHosts": [
+      "127.0.0.1",
+      "127.0.0.1:29461"
+    ],
+    "methods": ["GET", "POST"],
+    "defaultTimeoutMs": 6000,
+    "maxResponseBytes": 8192,
+    "allowLocalhost": true
+  },
+  "config": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "gameApiUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:29461/",
+          "description": "Memory of Memorie Codex Bridge 插件 API 地址，需与游戏 BepInEx 插件配置一致"
+        },
+        "workMinutes": {
+          "type": "number",
+          "default": 25,
+          "description": "默认番茄钟工作时长（分钟）"
+        },
+        "enableAutoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hana 开始工作时自动启动番茄钟"
+        },
+        "enableAutoStop": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hana 完成工作时自动停止番茄钟"
+        }
+      }
+    }
+  },
+  "contributions": {
+    "tools": [
+      "tools/start-pomodoro.js",
+      "tools/stop-pomodoro.js",
+      "tools/pomodoro-status.js"
+    ],
+    "lifecycle": "index.js"
+  }
+}
