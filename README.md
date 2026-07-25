@@ -3,7 +3,7 @@
 Hana 插件 ID: `memory-of-memorie-pomodoro`
 作者: [Halo](https://github.com/Halo0sama) & Hanako
 
-将 Memory of Memorie 游戏与 Hana Agent 的工作节奏自动同步——当 Hana 开始处理请求时，游戏中的番茄钟自动启动，人物开始工作动画；当 Hana 完成工作时，番茄钟自动停止，人物也随之休息。
+将 Memory of Memorie 游戏与 AI Agent 的工作节奏自动同步——当 Agent 开始处理请求时，游戏中的番茄钟自动启动，人物开始工作动画；当 Agent 完成工作时，番茄钟自动停止，人物也随之休息。
 
 ## 前置条件
 
@@ -13,9 +13,9 @@ Hana 插件 ID: `memory-of-memorie-pomodoro`
 
 ## 功能
 
-- 🍅 **自动同步**: 通过 EventBus 监听 Hana 工作状态，自动启动/停止游戏番茄钟
+- 🍅 **自动同步**: 通过 EventBus 监听 Agent 工作状态，自动启动/停止游戏番茄钟
 - 🛠 **手动控制**: 提供 start-pomodoro / stop-pomodoro / pomodoro-status 三个工具供显式调用
-- 📋 **Skill 指令**: 内置 SKILL.md，指导 Hana 在工作开始/结束时自动调用番茄钟
+- 📋 **Skill 指令**: 内置 SKILL.md，指导 Agent 在工作开始/结束时自动调用番茄钟
 - 🔌 **全平台兼容**: Based on the [Memory of Memorie Codex Bridge](https://github.com/Chizer77/Memory-of-Memorie-Codex-Bridge) 的统一 HTTP API，Hana、Codex、Claude Code、OpenCode 均可使用。
   - **Hana Agent**：安装本插件，通过 EventBus 自动同步工作状态 + Skill 指令兜底，无需手动操作。
   - **Codex / Claude Code / OpenCode**：使用 Codex Bridge 自带的 [hooks](https://github.com/Chizer77/Memory-of-Memorie-Codex-Bridge/blob/main/hooks/README.md) 直接调用 API，无需本插件。
@@ -40,22 +40,22 @@ Hana 插件 ID: `memory-of-memorie-pomodoro`
 ## 工作原理
 
 ```
-Hana 开始工作
+Agent 开始工作
     │
     ├─→ EventBus 检测到活动 ──→ 自动 POST /v1/commands {id:"pomodoro.ui-start"}
     │
-    ├─→ Skill 指令兜底 ──→ Hana 调用 start-pomodoro 工具
+    ├─→ Skill 指令兜底 ──→ Agent 调用 start-pomodoro 工具
     │
     ▼
 游戏人物开始工作动画 + 番茄钟倒计时
 
-    ...（Hana 处理请求中）...
+    ...（Agent 处理请求中）...
 
-Hana 完成工作
+Agent 完成工作
     │
     ├─→ EventBus 检测到空闲 ──→ 自动 POST /v1/commands {id:"pomodoro.ui-stop"}
     │
-    ├─→ Skill 指令兜底 ──→ Hana 调用 stop-pomodoro 工具
+    ├─→ Skill 指令兜底 ──→ Agent 调用 stop-pomodoro 工具
     │
     ▼
 游戏人物停止工作 + 番茄钟结算
