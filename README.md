@@ -16,7 +16,9 @@ Hana 插件 ID: `memory-of-memorie-pomodoro`
 - 🍅 **自动同步**: 通过 EventBus 监听 Hana 工作状态，自动启动/停止游戏番茄钟
 - 🛠 **手动控制**: 提供 start-pomodoro / stop-pomodoro / pomodoro-status 三个工具供显式调用
 - 📋 **Skill 指令**: 内置 SKILL.md，指导 Hana 在工作开始/结束时自动调用番茄钟
-- 🔌 **兼容泛化**: 与 Memory of Memorie Codex Bridge 完全兼容，支持 Codex、Claude Code、OpenCode
+- 🔌 **全平台兼容**: Based on the [Memory of Memorie Codex Bridge](https://github.com/Chizer77/Memory-of-Memorie-Codex-Bridge) 的统一 HTTP API，Hana、Codex、Claude Code、OpenCode 均可使用。
+  - **Hana Agent**：安装本插件，通过 EventBus 自动同步工作状态 + Skill 指令兜底，无需手动操作。
+  - **Codex / Claude Code / OpenCode**：使用 Codex Bridge 自带的 [hooks](https://github.com/Chizer77/Memory-of-Memorie-Codex-Bridge/blob/main/hooks/README.md) 直接调用 API，无需本插件。
 
 ## 工具
 
