@@ -1,4 +1,4 @@
-# Memory of Memorie Pomodoro
+# ToMemorie — Memory of Memorie 番茄钟
 
 Hana Plugin ID: `memory-of-memorie-pomodoro`
 
@@ -65,7 +65,7 @@ The dual-track mechanism ensures the timer works correctly even if EventBus auto
 
 ```powershell
 # 1. Download the latest Release
-# https://github.com/Halo0sama/memory-of-memorie-pomodoro/releases/latest
+# https://github.com/Halo0sama/ToMemorie/releases/latest
 
 # 2. Extract the codex-bridge-fix folder and copy MemoryOfMemorieCodexBridge.dll to:
 #    BepInEx/plugins/MemoryOfMemorieCodexBridge/
@@ -152,7 +152,7 @@ Agent 完成工作
 
 ```powershell
 # 1. 下载最新 Release
-# https://github.com/Halo0sama/memory-of-memorie-pomodoro/releases/latest
+# https://github.com/Halo0sama/ToMemorie/releases/latest
 
 # 2. 解压 codex-bridge-fix 文件夹，将 MemoryOfMemorieCodexBridge.dll 覆盖到：
 #    BepInEx/plugins/MemoryOfMemorieCodexBridge/
